@@ -1,0 +1,62 @@
+name: Update Windows download
+on:
+  release:
+    types: [published, edited, released, deleted, unpublished]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/update-download.yml']
+
+permissions:
+  contents: write
+concurrency: update-windows-download
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Link the most recently published Windows package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import base64, json, os, re, subprocess
+          
+          repo = os.environ["GITHUB_REPOSITORY"]
+          def api(endpoint, *args):
+              return json.loads(subprocess.check_output(
+                  ["gh", "api", f"repos/{repo}/{endpoint}", *args]))
+          
+          pages = api("releases?per_page=100", "--paginate", "--slurp")
+          releases = sorted((r for page in pages for r in page
+                             if not r["draft"] and r["published_at"]),
+                            key=lambda r: (r["published_at"], r["id"]), reverse=True)
+          for release in releases:
+              tag = release["tag_name"]
+              if not re.fullmatch(r"v?\d+\.\d+\.\d+(?:[-+][A-Za-z0-9.+-]+)?", tag):
+                  continue
+              name = f"RavenEnchant-Community-{tag}-Windows-x64.zip"
+              asset = next((a for a in release["assets"] if a["name"] == name
+                            and a["state"] == "uploaded" and a["size"] > 0), None)
+              if asset:
+                  break
+          else:
+              raise SystemExit("No published Windows x64 package found")
+          
+          base = f"https://github.com/{repo}/releases"
+          url = f"{base}/download/{tag}/{name}"
+          size = f"{asset['size'] / 1048576:.2f}".replace(".", ",")
+          doc = api("contents/README.md?ref=main")
+          old = base64.b64decode(doc["content"]).decode()
+          new, links = re.subn(re.escape(base) + r'/download/[^/"]+/RavenEnchant-Community-[^/"]+-Windows-x64\.zip"', url + '"', old)
+          new, notes = re.subn(re.escape(base) + r'/tag/[^"]+"(?=>Бележки за версията)', f'{base}/tag/{tag}"', new)
+          new, sizes = re.subn(r'(?<=Директно изтегляне на ZIP</a> · )[\d,.]+ MiB', size + " MiB", new)
+          if (links, notes, sizes) != (2, 1, 1):
+              raise SystemExit("Unexpected README download section")
+          print(tag, url, size, "MiB")
+          if new != old:
+              api("contents/README.md", "--method", "PUT",
+                  "-f", "branch=main", "-f", "sha=" + doc["sha"],
+                  "-f", "message=Update Windows download to " + tag,
+                  "-f", "content=" + base64.b64encode(new.encode()).decode())
