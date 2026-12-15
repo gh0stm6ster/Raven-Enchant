@@ -3,12 +3,12 @@
   <h1>Raven Enchant</h1>
   <p><strong>Community Edition</strong> · за общността на Ефремчо</p>
   <p>Избери кои бонуси искаш. Raven Enchant следи кога можеш да енчантваш отново<br>и ти показва кои предмети си струва да запазиш.</p>
-  <a href="https://github.com/gh0stm6ster/Raven-Enchant/releases/download/v1.0.0-beta.1/RavenEnchant-Community-v1.0.0-beta.1-Windows-x64.zip"><img alt="Изтегли Beta 1 за Windows x64" height="42" src="https://img.shields.io/badge/DOWNLOAD_BETA_1-WINDOWS_x64-efae42?style=for-the-badge&amp;labelColor=352054"></a>
-  <p><a href="https://github.com/gh0stm6ster/Raven-Enchant/releases/download/v1.0.0-beta.1/RavenEnchant-Community-v1.0.0-beta.1-Windows-x64.zip">Директно изтегляне на ZIP</a> · 32,93 MiB · <a href="https://github.com/gh0stm6ster/Raven-Enchant/releases/tag/v1.0.0-beta.1">Бележки за версията</a></p>
+  <a href="https://github.com/gh0stm6ster/Raven-Enchant/releases/download/v1.0.0-beta.2/RavenEnchant-Community-v1.0.0-beta.2-Windows-x64.zip"><img alt="Изтегли за Windows x64" height="42" src="https://img.shields.io/badge/DOWNLOAD-WINDOWS_x64-efae42?style=for-the-badge&amp;labelColor=352054"></a>
+  <p><a href="https://github.com/gh0stm6ster/Raven-Enchant/releases/download/v1.0.0-beta.2/RavenEnchant-Community-v1.0.0-beta.2-Windows-x64.zip">Директно изтегляне на ZIP</a> · 32,96 MiB · <a href="https://github.com/gh0stm6ster/Raven-Enchant/releases/tag/v1.0.0-beta.2">Бележки за версията</a></p>
 </div>
 
 > [!IMPORTANT]
-> Първата бета е тествана в лична сесия. В споделен чат започни с евтин предмет и режим **Assisted**. Ако програмата не може да потвърди, че бонусите са твои, тя спира обработката на предмета за ръчна проверка.
+> Програмата е тествана в лична сесия. В споделен чат започни с евтин предмет и режим **Assisted**. Ако програмата не може да потвърди, че бонусите са твои, тя спира обработката на предмета за ръчна проверка.
 
 ## Първи енчант
 
