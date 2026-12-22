@@ -13,8 +13,8 @@
 > Преди да натиснеш **Старт**, провери дали имаш разрешение за съответния режим в конкретната сесия. Ръчното потвърждение в **Assisted** не гарантира защита от бан. Ако не си сигурен, използвай **Симулатора** офлайн.
 
 <div align="center">
-  <a href="https://github.com/gh0stm6ster/Raven-Enchant/releases/download/v1.0.0-beta.5/RavenEnchant-Community-v1.0.0-beta.5-Windows-x64.zip"><img alt="Изтегли за Windows x64" height="42" src="https://img.shields.io/badge/DOWNLOAD-WINDOWS_x64-efae42?style=for-the-badge&amp;labelColor=352054"></a>
-  <p><a href="https://github.com/gh0stm6ster/Raven-Enchant/releases/download/v1.0.0-beta.5/RavenEnchant-Community-v1.0.0-beta.5-Windows-x64.zip">Директно изтегляне на ZIP</a> · 33,20 MiB · <a href="https://github.com/gh0stm6ster/Raven-Enchant/releases/tag/v1.0.0-beta.5">Бележки за версията</a></p>
+  <a href="https://github.com/gh0stm6ster/Raven-Enchant/releases/download/v1.0.0-beta.6/RavenEnchant-Community-v1.0.0-beta.6-Windows-x64.zip"><img alt="Изтегли за Windows x64" height="42" src="https://img.shields.io/badge/DOWNLOAD-WINDOWS_x64-efae42?style=for-the-badge&amp;labelColor=352054"></a>
+  <p><a href="https://github.com/gh0stm6ster/Raven-Enchant/releases/download/v1.0.0-beta.6/RavenEnchant-Community-v1.0.0-beta.6-Windows-x64.zip">Директно изтегляне на ZIP</a> · 33,26 MiB · <a href="https://github.com/gh0stm6ster/Raven-Enchant/releases/tag/v1.0.0-beta.6">Бележки за версията</a></p>
 </div>
 
 > [!IMPORTANT]
